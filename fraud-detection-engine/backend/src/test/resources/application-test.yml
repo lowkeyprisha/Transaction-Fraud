@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:fraud_engine;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    properties:
+      hibernate:
+        generate_statistics: true
+
+fraud-engine:
+  benchmark:
+    account-count: 200
+    chunk-size: 500
+    latency-probe-queries: 20
+
+logging:
+  level:
+    org.hibernate.engine.internal.StatisticalLoggingSessionEventListener: WARN
